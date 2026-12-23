@@ -1,0 +1,1 @@
+# nepal-drought-geoservice-plugin
