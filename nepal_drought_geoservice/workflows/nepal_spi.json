@@ -1,0 +1,51 @@
+{
+  "id": "nepal_spi",
+  "summary": "SPI from monthly precipitation totals",
+  "parameters": [
+    {"name": "dataset_id", "description": "Monthly precipitation dataset", "schema": {"type": "string"}},
+    {"name": "window", "description": "SPI window in months", "schema": {"type": "integer"}},
+    {"name": "temporal_extent", "description": "Period to compute", "schema": {"type": "array", "subtype": "temporal-interval"}},
+    {"name": "cal_start", "description": "Calibration start", "schema": {"type": "string"}},
+    {"name": "cal_end", "description": "Calibration end", "schema": {"type": "string"}},
+    {"name": "output_dataset_id", "description": "Dataset to publish", "schema": {"type": "string"}}
+  ],
+  "process_graph": {
+    "load": {
+      "process_id": "load_collection",
+      "arguments": {
+        "id": {"from_parameter": "dataset_id"},
+        "temporal_extent": {"from_parameter": "temporal_extent"}
+      }
+    },
+    "rate": {
+      "process_id": "amount2rate",
+      "arguments": {"data": {"from_node": "load"}}
+    },
+    "spi": {
+      "process_id": "spi",
+      "arguments": {
+        "pr": {"from_node": "rate"},
+        "window": {"from_parameter": "window"},
+        "freq": "MS",
+        "cal_start": {"from_parameter": "cal_start"},
+        "cal_end": {"from_parameter": "cal_end"},
+        "dist": "gamma",
+        "fitkwargs": {"floc": 0}
+      }
+    },
+    "save": {
+      "process_id": "save_result",
+      "arguments": {
+        "data": {"from_node": "spi"},
+        "format": "Zarr",
+        "options": {
+          "dataset_id": {"from_parameter": "output_dataset_id"},
+          "source_dataset_id": {"from_parameter": "dataset_id"},
+          "variable": "spi",
+          "publish": true
+        }
+      },
+      "result": true
+    }
+  }
+}
