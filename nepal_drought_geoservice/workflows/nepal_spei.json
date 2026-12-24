@@ -1,0 +1,138 @@
+{
+  "id": "nepal_spei",
+  "summary": "SPEI from monthly ERA5-Land precipitation and temperature",
+  "parameters": [
+    {
+      "name": "precip_id",
+      "description": "precip_id",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "temp_id",
+      "description": "temp_id",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "window",
+      "description": "window",
+      "schema": {
+        "type": "integer"
+      }
+    },
+    {
+      "name": "temporal_extent",
+      "description": "temporal_extent",
+      "schema": {
+        "type": "array"
+      }
+    },
+    {
+      "name": "cal_start",
+      "description": "cal_start",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "cal_end",
+      "description": "cal_end",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "output_dataset_id",
+      "description": "output_dataset_id",
+      "schema": {
+        "type": "string"
+      }
+    }
+  ],
+  "process_graph": {
+    "precip": {
+      "process_id": "load_collection",
+      "arguments": {
+        "id": {
+          "from_parameter": "precip_id"
+        },
+        "temporal_extent": {
+          "from_parameter": "temporal_extent"
+        }
+      }
+    },
+    "temp": {
+      "process_id": "load_collection",
+      "arguments": {
+        "id": {
+          "from_parameter": "temp_id"
+        },
+        "temporal_extent": {
+          "from_parameter": "temporal_extent"
+        }
+      }
+    },
+    "rate": {
+      "process_id": "amount2rate",
+      "arguments": {
+        "data": {
+          "from_node": "precip"
+        }
+      }
+    },
+    "budget": {
+      "process_id": "water_budget_from_tas",
+      "arguments": {
+        "pr": {
+          "from_node": "rate"
+        },
+        "tas": {
+          "from_node": "temp"
+        },
+        "method": "TW48"
+      }
+    },
+    "spei": {
+      "process_id": "spei",
+      "arguments": {
+        "wb": {
+          "from_node": "budget"
+        },
+        "window": {
+          "from_parameter": "window"
+        },
+        "freq": "MS",
+        "dist": "fisk",
+        "cal_start": {
+          "from_parameter": "cal_start"
+        },
+        "cal_end": {
+          "from_parameter": "cal_end"
+        }
+      }
+    },
+    "save": {
+      "process_id": "save_result",
+      "arguments": {
+        "data": {
+          "from_node": "spei"
+        },
+        "format": "Zarr",
+        "options": {
+          "dataset_id": {
+            "from_parameter": "output_dataset_id"
+          },
+          "source_dataset_id": {
+            "from_parameter": "precip_id"
+          },
+          "variable": "spei",
+          "publish": true
+        }
+      },
+      "result": true
+    }
+  }
+}

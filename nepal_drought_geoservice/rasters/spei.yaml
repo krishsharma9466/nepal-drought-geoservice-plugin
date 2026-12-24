@@ -1,0 +1,103 @@
+- id: spei1_era5land_monthly
+  name: SPEI-1 drought index (ERA5-Land, monthly)
+  short_name: SPEI-1
+  description: Standardized Precipitation Evapotranspiration Index, 1-month window, calibrated on 1991-2020. Negative is drier than normal.
+  variable: spei
+  period_type: monthly
+  sync:
+    kind: static
+  units: ""
+  license: CC-BY-4.0
+  providers:
+    - name: Copernicus Climate Change Service (C3S)
+      url: https://climate.copernicus.eu/
+  produced_by:
+    workflow: nepal_spei
+    arguments:
+      precip_id: era5land_precipitation_monthly
+      temp_id: era5land_temperature_monthly
+      window: 1
+      temporal_extent: ["1991-01-01", "2026-11-30"]
+      cal_start: "1991-01-01"
+      cal_end: "2020-12-31"
+  display:
+    colormap: RdBu
+    range: [-3, 3]
+
+- id: spei3_era5land_monthly
+  name: SPEI-3 drought index (ERA5-Land, monthly)
+  short_name: SPEI-3
+  description: Standardized Precipitation Evapotranspiration Index, 3-month window, calibrated on 1991-2020. Negative is drier than normal.
+  variable: spei
+  period_type: monthly
+  sync:
+    kind: static
+  units: ""
+  license: CC-BY-4.0
+  providers:
+    - name: Copernicus Climate Change Service (C3S)
+      url: https://climate.copernicus.eu/
+  produced_by:
+    workflow: nepal_spei
+    arguments:
+      precip_id: era5land_precipitation_monthly
+      temp_id: era5land_temperature_monthly
+      window: 3
+      temporal_extent: ["1991-01-01", "2026-11-30"]
+      cal_start: "1991-01-01"
+      cal_end: "2020-12-31"
+  display:
+    colormap: RdBu
+    range: [-3, 3]
+
+- id: spei6_era5land_monthly
+  name: SPEI-6 drought index (ERA5-Land, monthly)
+  short_name: SPEI-6
+  description: Standardized Precipitation Evapotranspiration Index, 6-month window, calibrated on 1991-2020. Negative is drier than normal.
+  variable: spei
+  period_type: monthly
+  sync:
+    kind: static
+  units: ""
+  license: CC-BY-4.0
+  providers:
+    - name: Copernicus Climate Change Service (C3S)
+      url: https://climate.copernicus.eu/
+  produced_by:
+    workflow: nepal_spei
+    arguments:
+      precip_id: era5land_precipitation_monthly
+      temp_id: era5land_temperature_monthly
+      window: 6
+      temporal_extent: ["1991-01-01", "2026-11-30"]
+      cal_start: "1991-01-01"
+      cal_end: "2020-12-31"
+  display:
+    colormap: RdBu
+    range: [-3, 3]
+
+- id: spei12_era5land_monthly
+  name: SPEI-12 drought index (ERA5-Land, monthly)
+  short_name: SPEI-12
+  description: Standardized Precipitation Evapotranspiration Index, 12-month window, calibrated on 1991-2020. Negative is drier than normal.
+  variable: spei
+  period_type: monthly
+  sync:
+    kind: static
+  units: ""
+  license: CC-BY-4.0
+  providers:
+    - name: Copernicus Climate Change Service (C3S)
+      url: https://climate.copernicus.eu/
+  produced_by:
+    workflow: nepal_spei
+    arguments:
+      precip_id: era5land_precipitation_monthly
+      temp_id: era5land_temperature_monthly
+      window: 12
+      temporal_extent: ["1991-01-01", "2026-11-30"]
+      cal_start: "1991-01-01"
+      cal_end: "2020-12-31"
+  display:
+    colormap: RdBu
+    range: [-3, 3]
