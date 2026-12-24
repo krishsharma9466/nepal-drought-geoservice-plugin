@@ -47,3 +47,53 @@
   display:
     colormap: RdBu
     range: [-3, 3]
+
+- id: spi1_chirps3_monthly
+  name: SPI-1 drought index (CHIRPS3, monthly)
+  short_name: SPI-1
+  description: Standardized Precipitation Index over 1 month, calibrated on 1991-2020. Negative is drier than normal.
+  variable: spi
+  period_type: monthly
+  sync:
+    kind: static
+  units: ""
+  license: CC-BY-4.0
+  providers:
+    - name: UCSB Climate Hazards Center
+      url: https://www.chc.ucsb.edu/data/chirps
+  produced_by:
+    workflow: nepal_spi
+    arguments:
+      dataset_id: chirps3_precipitation_monthly
+      window: 1
+      temporal_extent: ["1991-01-01", "2026-11-30"]
+      cal_start: "1991-01-01"
+      cal_end: "2020-12-31"
+  display:
+    colormap: RdBu
+    range: [-3, 3]
+
+- id: spi6_chirps3_monthly
+  name: SPI-6 drought index (CHIRPS3, monthly)
+  short_name: SPI-6
+  description: Standardized Precipitation Index over 6 months, calibrated on 1991-2020. Negative is drier than normal.
+  variable: spi
+  period_type: monthly
+  sync:
+    kind: static
+  units: ""
+  license: CC-BY-4.0
+  providers:
+    - name: UCSB Climate Hazards Center
+      url: https://www.chc.ucsb.edu/data/chirps
+  produced_by:
+    workflow: nepal_spi
+    arguments:
+      dataset_id: chirps3_precipitation_monthly
+      window: 6
+      temporal_extent: ["1991-01-01", "2026-11-30"]
+      cal_start: "1991-01-01"
+      cal_end: "2020-12-31"
+  display:
+    colormap: RdBu
+    range: [-3, 3]
