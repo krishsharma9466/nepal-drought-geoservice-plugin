@@ -27,7 +27,7 @@
       "name": "temporal_extent",
       "description": "temporal_extent",
       "schema": {
-        "type": "array"
+        "type": "array", "subtype": "temporal-interval"
       }
     },
     {
